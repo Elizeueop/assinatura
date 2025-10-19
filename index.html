@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Validador de Assinaturas</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>Validador de Assinaturas</h1>
+            <p class="subtitle">Verifique a autenticidade de assinaturas digitalmente</p>
+        </header>
+        
+        <div class="app-content">
+            <div class="input-section">
+                <h2 class="section-title">Carregar ou Criar Assinatura</h2>
+                
+                <div class="input-methods">
+                    <div class="method-tabs">
+                        <button class="tab-button active" data-tab="upload">Upload</button>
+                        <button class="tab-button" data-tab="draw">Desenhar</button>
+                    </div>
+                    
+                    <div class="tab-content active" id="uploadTab">
+                        <div class="upload-area" id="uploadArea">
+                            <div class="upload-icon">📝</div>
+                            <p class="upload-text">Arraste uma imagem de assinatura ou <strong>clique para selecionar</strong></p>
+                            <input type="file" id="fileInput" accept="image/*">
+                        </div>
+                    </div>
+                    
+                    <div class="tab-content" id="drawTab">
+                        <div class="drawing-area">
+                            <canvas id="signatureCanvas" width="400" height="200"></canvas>
+                            <div class="drawing-controls">
+                                <button id="clearCanvas" class="drawing-btn">Limpar</button>
+                                <button id="changeColor" class="drawing-btn">Cor</button>
+                                <button id="changeThickness" class="drawing-btn">Espessura</button>
+                                <input type="color" id="colorPicker" value="#000000" style="display: none;">
+                                <input type="range" id="thicknessSlider" min="1" max="10" value="2" style="display: none;">
+                            </div>
+                            <div class="current-settings">
+                                <span>Cor: <span id="currentColor">Preto</span></span>
+                                <span>Espessura: <span id="currentThickness">2px</span></span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="signature-preview">
+                    <img id="previewImage" src="" alt="Pré-visualização da assinatura">
+                    <p id="noPreviewText">Nenhuma assinatura carregada</p>
+                </div>
+                
+                <div class="controls">
+                    <button class="validate-btn" id="validateBtn">Validar Assinatura</button>
+                    <button class="clear-btn" id="clearBtn">Limpar</button>
+                    <button class="save-btn" id="saveDrawingBtn" style="display: none;">Usar Esta Assinatura</button>
+                </div>
+            </div>
+            
+            <div class="result-section">
+                <h2 class="section-title">Resultado da Validação</h2>
+                
+                <div class="result-box">
+                    <div class="result-icon" id="resultIcon">⏳</div>
+                    <p class="result-text pending" id="resultText">Aguardando validação</p>
+                </div>
+                
+                <div class="details" id="details">
+                    <h3>Detalhes da Validação</h3>
+                    <ul id="detailsList"></ul>
+                </div>
+            </div>
+        </div>
+        
+        <div class="history-section">
+            <h2 class="section-title">Histórico de Validações</h2>
+            <div id="historyList"></div>
+        </div>
+        
+        <footer>
+            <p>Validador de Assinaturas &copy; 2023 - Todos os direitos reservados</p>
+        </footer>
+    </div>
+
+    <script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-app.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-firestore.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-storage.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>
